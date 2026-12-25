@@ -6,7 +6,7 @@ export default function NotFoundPage() {
     <main className="status-page">
       <h1>Page not found</h1>
       <p>The page you requested does not exist.</p>
-      <Link to={ROUTES.READINGS}>Go to readings</Link>
+      <Link to={ROUTES.DASHBOARD}>Go to dashboard</Link>
     </main>
   );
 }

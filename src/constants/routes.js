@@ -1,5 +1,6 @@
 export const ROUTES = Object.freeze({
-  READINGS: '/',
+  DASHBOARD: '/',
+  READINGS: '/readings',
   REPORTS: '/reports',
   LOGIN: '/login',
   REGISTER: '/register',

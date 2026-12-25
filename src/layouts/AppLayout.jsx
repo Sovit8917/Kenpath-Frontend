@@ -15,9 +15,10 @@ export default function AppLayout() {
         <div className="container app-header__inner">
           <Brand />
           <nav aria-label="Main">
-            <NavLink to={ROUTES.READINGS} end>
-              Readings
+            <NavLink to={ROUTES.DASHBOARD} end>
+              Dashboard
             </NavLink>
+            <NavLink to={ROUTES.READINGS}>Readings</NavLink>
             <NavLink to={ROUTES.REPORTS}>Reports</NavLink>
           </nav>
           <div className="app-header__account">

@@ -49,7 +49,7 @@ export function PublicOnlyRoute() {
   return (
     <SessionGate>
       {status === 'authenticated' ? (
-        <Navigate to={state?.from ?? ROUTES.READINGS} replace />
+        <Navigate to={state?.from ?? ROUTES.DASHBOARD} replace />
       ) : (
         <Outlet />
       )}

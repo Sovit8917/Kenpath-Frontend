@@ -3,6 +3,7 @@ import { ROUTES } from '@/constants/routes';
 import { ProtectedRoute, PublicOnlyRoute } from '@/features/auth/RouteGuards';
 import AppLayout from '@/layouts/AppLayout';
 import AuthLayout from '@/layouts/AuthLayout';
+import DashboardPage from '@/pages/DashboardPage';
 import LoginPage from '@/pages/LoginPage';
 import NotFoundPage from '@/pages/NotFoundPage';
 import ReadingsPage from '@/pages/ReadingsPage';
@@ -32,6 +33,7 @@ export const router = createBrowserRouter([
           {
             element: <AppLayout />,
             children: [
+              { path: ROUTES.DASHBOARD, element: <DashboardPage /> },
               { path: ROUTES.READINGS, element: <ReadingsPage /> },
               { path: ROUTES.REPORTS, element: <ReportsPage /> },
             ],
