@@ -39,3 +39,23 @@ The backend's `CORS_ORIGIN` must be `http://localhost:5173` (its default).
 | `pages/`        | One component per route                                        |
 | `styles/`       | Design tokens and global styles                                |
 | `utils/`        | Framework-independent helpers                                  |
+
+## Business rules
+
+The API is authoritative; the client repeats the input rules for immediate feedback.
+
+| Rule                               | Client                            | Server                                       |
+| ---------------------------------- | --------------------------------- | -------------------------------------------- |
+| Whole number, 40 to 600 mg/dl      | `features/readings/validation.js` | `reading.validator.js`                       |
+| No future dates                    | Date picker limit and validation  | `reading.validator.js`                       |
+| One reading per slot, four per day | One row per slot                  | `reading.service.js` and database constraint |
+| Own readings only                  | Protected routes                  | Every query filtered by user                 |
+| Report periods and figures         | Displays API results              | `reportPeriod.js`, `report.service.js`       |
+
+"Today" comes from the API (`APP_TIME_ZONE`), not the browser clock.
+
+## Deployment
+
+Set the API address as described in `.env.example` before `npm run build`, serve `dist/`,
+and rewrite unknown paths to `index.html` so that page refreshes work. Set the backend's
+`CORS_ORIGIN` to the deployed address.
