@@ -9,15 +9,16 @@ export function useAsync(load) {
     const controller = new AbortController();
     load({ signal: controller.signal })
       .then((data) => {
-        if (!controller.signal.aborted) setResult({ attempt, data });
+        if (!controller.signal.aborted) setResult({ load, attempt, data });
       })
       .catch((error) => {
-        if (!controller.signal.aborted) setResult({ attempt, error });
+        if (!controller.signal.aborted) setResult({ load, attempt, error });
       });
     return () => controller.abort();
   }, [load, attempt]);
 
   const reload = useCallback(() => setAttempt((current) => current + 1), []);
-  const loading = result.attempt !== attempt;
+  // A result is current only if it answers this request, not an earlier one.
+  const loading = result.load !== load || result.attempt !== attempt;
   return { data: result.data, error: loading ? undefined : result.error, loading, reload };
 }
