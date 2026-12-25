@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router';
 import { ROUTES } from '@/constants/routes';
+import { ProtectedRoute, PublicOnlyRoute } from '@/features/auth/RouteGuards';
 import AppLayout from '@/layouts/AppLayout';
 import AuthLayout from '@/layouts/AuthLayout';
 import LoginPage from '@/pages/LoginPage';
@@ -14,17 +15,27 @@ export const router = createBrowserRouter([
     errorElement: <RouteErrorPage />,
     children: [
       {
-        element: <AuthLayout />,
+        element: <PublicOnlyRoute />,
         children: [
-          { path: ROUTES.LOGIN, element: <LoginPage /> },
-          { path: ROUTES.REGISTER, element: <RegisterPage /> },
+          {
+            element: <AuthLayout />,
+            children: [
+              { path: ROUTES.LOGIN, element: <LoginPage /> },
+              { path: ROUTES.REGISTER, element: <RegisterPage /> },
+            ],
+          },
         ],
       },
       {
-        element: <AppLayout />,
+        element: <ProtectedRoute />,
         children: [
-          { path: ROUTES.READINGS, element: <ReadingsPage /> },
-          { path: ROUTES.REPORTS, element: <ReportsPage /> },
+          {
+            element: <AppLayout />,
+            children: [
+              { path: ROUTES.READINGS, element: <ReadingsPage /> },
+              { path: ROUTES.REPORTS, element: <ReportsPage /> },
+            ],
+          },
         ],
       },
       { path: '*', element: <NotFoundPage /> },

@@ -1,8 +1,11 @@
 import { NavLink, Outlet } from 'react-router';
 import Brand from '@/components/layout/Brand';
 import { ROUTES } from '@/constants/routes';
+import { useAuth } from '@/features/auth/AuthContext';
 
 export default function AppLayout() {
+  const { user, logout } = useAuth();
+
   return (
     <>
       <a className="skip-link" href="#main">
@@ -17,10 +20,16 @@ export default function AppLayout() {
             </NavLink>
             <NavLink to={ROUTES.REPORTS}>Reports</NavLink>
           </nav>
+          <div className="app-header__account">
+            <span>{user.name}</span>
+            <button type="button" className="button button--quiet" onClick={logout}>
+              Log out
+            </button>
+          </div>
         </div>
       </header>
       <main id="main" className="container">
-        <Outlet />
+        <Outlet key={user.id} />
       </main>
     </>
   );

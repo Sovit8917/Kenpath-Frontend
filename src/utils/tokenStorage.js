@@ -1,4 +1,4 @@
-const KEY = 'sweety.token';
+export const TOKEN_KEY = 'sweety.token';
 
 // Storage can throw (private mode, blocked site data); the app must not crash because of it.
 let memoryToken = null;
@@ -6,7 +6,7 @@ let memoryToken = null;
 export const tokenStorage = {
   get() {
     try {
-      return window.localStorage.getItem(KEY) ?? memoryToken;
+      return window.localStorage.getItem(TOKEN_KEY) ?? memoryToken;
     } catch {
       return memoryToken;
     }
@@ -14,7 +14,7 @@ export const tokenStorage = {
   set(token) {
     memoryToken = token;
     try {
-      window.localStorage.setItem(KEY, token);
+      window.localStorage.setItem(TOKEN_KEY, token);
     } catch {
       // The session then lasts until the tab is closed or reloaded.
     }
@@ -22,7 +22,7 @@ export const tokenStorage = {
   clear() {
     memoryToken = null;
     try {
-      window.localStorage.removeItem(KEY);
+      window.localStorage.removeItem(TOKEN_KEY);
     } catch {
       // Nothing was persisted.
     }
