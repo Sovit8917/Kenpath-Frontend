@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { ROUTES } from '@/constants/routes';
-import { recentReadings, slotLabel } from '@/features/dashboard/model';
+import { recentReadings } from '@/features/dashboard/model';
+import { slotLabel } from '@/features/readings/model';
 import { formatDate } from '@/utils/formatDate';
 
 export default function RecentReadings({ readings }) {

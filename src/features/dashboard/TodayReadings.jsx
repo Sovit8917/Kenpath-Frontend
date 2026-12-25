@@ -1,4 +1,4 @@
-import { slotsForDay } from '@/features/dashboard/model';
+import { slotsForDay } from '@/features/readings/model';
 import { formatDate } from '@/utils/formatDate';
 
 export default function TodayReadings({ readings, today }) {

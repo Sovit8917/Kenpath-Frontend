@@ -135,16 +135,20 @@ a {
   gap: var(--space-2);
 }
 
-.field input {
+.field input,
+.field select {
   width: 100%;
   min-width: 0;
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-muted);
   border-radius: var(--radius);
+  background: var(--color-surface);
+  color: inherit;
   font: inherit;
 }
 
-.field input[aria-invalid='true'] {
+.field input[aria-invalid='true'],
+.field select[aria-invalid='true'] {
   border-color: var(--color-danger);
 }
 
@@ -172,8 +176,8 @@ a {
 }
 
 .button:disabled {
-  opacity: 0.65;
-  cursor: progress;
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .button--quiet,
@@ -310,7 +314,106 @@ small {
   text-align: right;
 }
 
+.button--danger {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+}
+
+.date-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.date-nav__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.date-nav__error {
+  width: 100%;
+  margin: 0;
+}
+
+.day-log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day-log li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(7rem, auto) 11rem;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.day-log__slot {
+  font-weight: 600;
+}
+
+.day-log__value {
+  font-variant-numeric: tabular-nums;
+}
+
+.day-log__value strong {
+  font-size: 1.5rem;
+}
+
+.day-log__value--empty {
+  color: var(--color-muted);
+}
+
+.day-log__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.day-log__limit {
+  margin: var(--space-3) 0 0;
+  color: var(--color-muted);
+}
+
+.dialog {
+  width: min(100% - 2rem, 26rem);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  box-shadow: 0 1rem 3rem rgb(23 37 42 / 25%);
+}
+
+.dialog::backdrop {
+  background: rgb(23 37 42 / 50%);
+}
+
+.dialog h2 {
+  margin: 0 0 var(--space-4);
+  font-size: 1.25rem;
+}
+
+.dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
 @media (max-width: 36rem) {
+  .day-log li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .day-log__actions {
+    grid-column: 1 / -1;
+  }
+
   .app-header nav {
     order: 1;
     width: 100%;

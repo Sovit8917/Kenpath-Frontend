@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { formatDate } from '@/utils/formatDate';
-import { recentReadings, slotsForDay } from './model';
+import { slotsForDay } from '@/features/readings/model';
+import { recentReadings } from './model';
 
 const reading = (date, slot) => ({ id: `${date}-${slot}`, date, slot, value: 100 });
 const readings = [
