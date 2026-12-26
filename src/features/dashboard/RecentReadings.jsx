@@ -14,24 +14,26 @@ export default function RecentReadings({ readings }) {
       {readings.length === 0 ? (
         <p className="empty">No readings recorded yet.</p>
       ) : (
-        <table className="table">
-          <thead>
-            <tr>
-              <th scope="col">Date</th>
-              <th scope="col">Time slot</th>
-              <th scope="col">mg/dl</th>
-            </tr>
-          </thead>
-          <tbody>
-            {recentReadings(readings).map((reading) => (
-              <tr key={reading.id}>
-                <td>{formatDate(reading.date)}</td>
-                <td>{slotLabel(reading.slot)}</td>
-                <td>{reading.value}</td>
+        <div className="table-scroll">
+          <table className="table">
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Time slot</th>
+                <th scope="col">mg/dl</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {recentReadings(readings).map((reading) => (
+                <tr key={reading.id}>
+                  <td>{formatDate(reading.date)}</td>
+                  <td>{slotLabel(reading.slot)}</td>
+                  <td>{reading.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </section>
   );
