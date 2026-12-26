@@ -1,15 +1,12 @@
 import { Navigate, Outlet, useLocation } from 'react-router';
+import { AppShellSkeleton, AuthSkeleton } from '@/components/ui/Skeleton';
 import { ROUTES } from '@/constants/routes';
 import { useAuth } from '@/features/auth/AuthContext';
 
-function SessionGate({ children }) {
+function SessionGate({ fallback, children }) {
   const { status, error, retry, logout } = useAuth();
   if (status === 'loading') {
-    return (
-      <p className="status-page" role="status">
-        Checking your session…
-      </p>
-    );
+    return fallback;
   }
   if (status === 'error') {
     return (
@@ -33,7 +30,7 @@ export function ProtectedRoute() {
   // After a deliberate logout, the next person must not inherit this page's address.
   const from = reason === 'logout' ? undefined : location.pathname + location.search;
   return (
-    <SessionGate>
+    <SessionGate fallback={<AppShellSkeleton pathname={location.pathname} />}>
       {status === 'authenticated' ? (
         <Outlet />
       ) : (
@@ -47,7 +44,7 @@ export function PublicOnlyRoute() {
   const { status } = useAuth();
   const { state } = useLocation();
   return (
-    <SessionGate>
+    <SessionGate fallback={<AuthSkeleton />}>
       {status === 'authenticated' ? (
         <Navigate to={state?.from ?? ROUTES.DASHBOARD} replace />
       ) : (

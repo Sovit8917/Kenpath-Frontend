@@ -1,4 +1,5 @@
 import PageHeader from '@/components/ui/PageHeader';
+import { DashboardSkeleton } from '@/components/ui/Skeleton';
 import { loadDashboard } from '@/features/dashboard/loadDashboard';
 import MonthSummary from '@/features/dashboard/MonthSummary';
 import RecentReadings from '@/features/dashboard/RecentReadings';
@@ -19,11 +20,7 @@ export default function DashboardPage() {
       </div>
     );
   } else if (loading) {
-    content = (
-      <p className="status-page" role="status">
-        Loading your readings…
-      </p>
-    );
+    content = <DashboardSkeleton />;
   } else {
     content = (
       <>

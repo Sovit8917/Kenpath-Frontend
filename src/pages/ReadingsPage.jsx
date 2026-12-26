@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import PageHeader from '@/components/ui/PageHeader';
+import { ReadingsSkeleton } from '@/components/ui/Skeleton';
 import DateNavigator from '@/features/readings/DateNavigator';
 import DayLog from '@/features/readings/DayLog';
 import DeleteReadingDialog from '@/features/readings/DeleteReadingDialog';
@@ -52,11 +53,7 @@ export default function ReadingsPage() {
       </div>
     );
   } else if (!ready) {
-    content = (
-      <p className="status-page" role="status">
-        Loading readings…
-      </p>
-    );
+    content = <ReadingsSkeleton />;
   } else {
     content = (
       <DayLog

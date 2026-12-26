@@ -1,5 +1,6 @@
 import { Link, useSearchParams } from 'react-router';
 import PageHeader from '@/components/ui/PageHeader';
+import { ReportsSkeleton } from '@/components/ui/Skeleton';
 import DateNavigator from '@/features/readings/DateNavigator';
 import { findPeriod, REPORT_PERIODS } from '@/features/reports/periods';
 import ReportView from '@/features/reports/ReportView';
@@ -34,11 +35,7 @@ export default function ReportsPage() {
       </div>
     );
   } else if (!ready) {
-    content = (
-      <p className="status-page" role="status">
-        Loading report…
-      </p>
-    );
+    content = <ReportsSkeleton />;
   } else {
     content = <ReportView period={period} report={data.report} />;
   }
